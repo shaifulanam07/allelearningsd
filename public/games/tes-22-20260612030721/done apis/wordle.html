@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DKAG | Wordle</title>
+    <link rel="stylesheet" href="css/wordle.css" />
+  </head>
+  <body>
+    <div class="back-btn">
+      <button id="back-btn" onclick="location.href='index.html'">
+        Kembali ke Menu
+      </button>
+    </div>
+
+    <div class="container">
+      <h1>Misteri Tebak Huruf</h1>
+      <div class="game-container">
+        <div class="puzzle-section">
+          <div id="puzzleContainer" class="puzzle-container"></div>
+        </div>
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="letterInput"
+            placeholder="Enter your solution"
+          />
+          <button onclick="checkLetterAnswer()">Cek Jawaban</button>
+          <button
+            onclick="nextPuzzle()"
+            class="next-button"
+            style="display: none"
+          >
+            Misteri Selanjutnya
+          </button>
+        </div>
+
+        <div id="letterMessage" class="message"></div>
+      </div>
+    </div>
+
+    <script src="js/wordle.js"></script>
+  </body>
+</html>

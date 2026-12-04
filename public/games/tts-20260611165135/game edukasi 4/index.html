@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TTS Ceria SD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-card" aria-labelledby="gameTitle">
+      <header class="game-header">
+        <p id="levelIndicator" class="theme-label">Level 1 dari 10</p>
+        <h1 id="gameTitle">TTS Ceria SD</h1>
+        <p>Isi teka-teki silang sesuai petunjuk. Ayo belajar sambil bermain!</p>
+        <h2 id="levelTitle" class="level-title">Level 1 - Kosakata Sekolah</h2>
+      </header>
+
+      <section class="score-board" aria-live="polite">
+        <div class="score-item">
+          <span class="score-label">Skor Level</span>
+          <strong><span id="levelScore">0</span> / 100</strong>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Total Skor</span>
+          <strong><span id="totalScore">0</span></strong>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Jumlah benar</span>
+          <strong><span id="correctCount">0</span></strong>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Total kata</span>
+          <strong><span id="totalWords">0</span></strong>
+        </div>
+        <p id="messageText" class="message-text">Semangat! Isi kotak putih sesuai petunjuk.</p>
+      </section>
+
+      <section id="finalResult" class="final-result hidden" aria-live="polite">
+        <h2>Selamat!</h2>
+        <p>Kamu sudah menyelesaikan semua level TTS Ceria SD.</p>
+        <strong id="finalScoreText">Total Skor: 0 / 1000</strong>
+        <p>Terus semangat belajar!</p>
+        <button id="restartFinalButton" type="button" class="primary-button">Main Lagi dari Level 1</button>
+      </section>
+
+      <div id="gameArea" class="game-layout">
+        <section class="board-area" aria-labelledby="boardTitle">
+          <div class="section-title">
+            <h2 id="boardTitle">Grid TTS</h2>
+          </div>
+          <div class="grid-scroller">
+            <div id="crosswordGrid" class="crossword-grid" aria-label="Grid teka-teki silang"></div>
+          </div>
+
+          <section id="controlButtons" class="button-row" aria-label="Tombol permainan">
+            <button id="checkButton" type="button" class="primary-button">Cek Jawaban</button>
+            <button id="nextLevelButton" type="button" class="next-button hidden">Lanjut Level Berikutnya</button>
+            <button id="resetButton" type="button">Reset</button>
+            <button id="hintButton" type="button">Bantuan</button>
+            <button id="playAgainButton" type="button">Main Lagi</button>
+          </section>
+
+          <section id="virtualKeyboardSection" class="virtual-keyboard" aria-label="Keyboard huruf virtual">
+            <div id="letterKeyboard" class="letter-keyboard"></div>
+            <div class="keyboard-actions">
+              <button id="deleteKeyButton" type="button" class="keyboard-command">Hapus</button>
+              <button id="clearCellButton" type="button" class="keyboard-command">Kosongkan Kotak</button>
+            </div>
+          </section>
+        </section>
+
+        <aside class="clue-area" aria-label="Petunjuk soal">
+          <section class="clue-group">
+            <h2>Mendatar</h2>
+            <ul id="acrossClues" class="clue-list"></ul>
+          </section>
+
+          <section class="clue-group">
+            <h2>Menurun</h2>
+            <ul id="downClues" class="clue-list"></ul>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

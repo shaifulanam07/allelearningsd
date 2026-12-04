@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kode Gembok</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background-color: #f4f4f4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+
+      .container {
+        text-align: center;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Gaya Gembok */
+      .lock-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .lock-top {
+        width: 100px;
+        height: 50px;
+        border: 6px solid black;
+        border-top-left-radius: 50px;
+        border-top-right-radius: 50px;
+        border-bottom: none;
+        position: relative;
+        transition: transform 0.5s ease-in-out;
+      }
+
+      .lock-body {
+        width: 120px;
+        height: 120px;
+        background: black;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: bold;
+      }
+
+      .input-group {
+        margin: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      input {
+        width: 150px; /* Lebih lebar dari sebelumnya */
+        max-width: 150px; /* Batasi agar tidak terlalu lebar */
+        padding: 15px;
+        font-size: 1.5rem;
+        text-align: center;
+        border: 2px solid #4a90e2;
+        border-radius: 6px;
+        outline: none;
+      }
+
+      .message {
+        margin-top: 10px;
+        padding: 10px;
+        font-weight: bold;
+      }
+
+      .attempts-container {
+        margin-top: 20px;
+        max-height: 150px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+      }
+
+      /* Animasi Gembok Terbuka */
+      .open-lock {
+        transform: translateY(-20px) rotate(15deg);
+      }
+
+      /* Tombol */
+      button {
+        background: #4a90e2;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      .back-btn {
+        background: #4a90e2;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button class="back-btn" onclick="window.location.href='index.html'">
+        Kembali ke Menu
+      </button>
+      <h1>Kode Gembok 🔒</h1>
+      <div class="lock-container">
+        <div class="lock-top" id="lockTop"></div>
+        <div class="lock-body" id="lockDisplay">???</div>
+      </div>
+      <div class="input-group">
+        <input
+          type="number"
+          id="numberInput"
+          maxlength="3"
+          placeholder="000"
+          oninput="limitInputLength(this)"
+        />
+        <button onclick="checkNumberAnswer()">Coba</button>
+      </div>
+      <div id="numberMessage" class="message"></div>
+      <div class="attempts-container" id="numberAttempts"></div>
+    </div>
+
+    <script>
+      let numberSolution;
+
+      function initNumberGame() {
+        numberSolution = Math.floor(Math.random() * 1000)
+          .toString()
+          .padStart(3, "0");
+        document.getElementById("numberAttempts").innerHTML = "";
+        document.getElementById("numberMessage").textContent = "";
+        document.getElementById("numberInput").value = "";
+        document.getElementById("lockDisplay").textContent = "???";
+        document.getElementById("lockTop").classList.remove("open-lock");
+      }
+
+      function checkNumberAnswer() {
+        const input = document
+          .getElementById("numberInput")
+          .value.padStart(3, "0");
+        const messageDiv = document.getElementById("numberMessage");
+
+        if (input.length !== 3) {
+          messageDiv.textContent = "Masukkan 3 digit angka";
+          return;
+        }
+
+        if (input === numberSolution) {
+          messageDiv.textContent = "Selamat! Gembok terbuka! 🔓";
+          messageDiv.style.color = "green";
+          document.getElementById("lockDisplay").textContent = numberSolution;
+          document.getElementById("lockTop").classList.add("open-lock");
+          setTimeout(initNumberGame, 3000);
+          return;
+        }
+
+        let correctPlace = 0;
+        let correctNumber = 0;
+        let solutionArray = numberSolution.split("");
+        let inputArray = input.split("");
+        let displayArray = ["?", "?", "?"];
+
+        for (let i = 0; i < 3; i++) {
+          if (inputArray[i] === solutionArray[i]) {
+            correctPlace++;
+            displayArray[i] = inputArray[i];
+          }
+        }
+
+        for (let i = 0; i < 3; i++) {
+          if (
+            inputArray[i] !== solutionArray[i] &&
+            solutionArray.includes(inputArray[i])
+          ) {
+            correctNumber++;
+          }
+        }
+
+        let hint = "";
+        if (correctPlace > 0) {
+          hint += `${correctPlace} angka benar di posisi yang tepat. `;
+        }
+        if (correctNumber > 0) {
+          hint += `${correctNumber} angka benar tapi posisi salah.`;
+        }
+        if (correctPlace === 0 && correctNumber === 0) {
+          hint = "Tidak ada angka yang benar!";
+        }
+
+        document.getElementById("lockDisplay").textContent =
+          displayArray.join("");
+        const attemptsDiv = document.getElementById("numberAttempts");
+        const attemptDiv = document.createElement("div");
+        attemptDiv.textContent = `${input} - ${hint}`;
+        attemptsDiv.appendChild(attemptDiv);
+
+        document.getElementById("numberInput").value = "";
+        messageDiv.textContent = hint;
+      }
+
+      function limitInputLength(element) {
+        if (element.value.length > 3) {
+          element.value = element.value.slice(0, 3);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", initNumberGame);
+    </script>
+  </body>
+</html>

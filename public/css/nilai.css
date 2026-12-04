@@ -1,0 +1,192 @@
+/* NILAI HEADER & STATS */
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+}
+
+/* TABLE CARD */
+.nilai-container {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: 40px;
+    border: 1px solid #e2e8f0;
+}
+
+.table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nilai-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.nilai-table th {
+    background: var(--bg-color);
+    padding: 16px 24px;
+    font-size: 0.8rem;
+    color: var(--text-gray);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0;
+    text-align: center;
+}
+
+.nilai-table th:first-child {
+    text-align: left;
+}
+
+.nilai-table th:last-child {
+    text-align: left;
+    width: 300px;
+}
+
+.nilai-table td {
+    padding: 16px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+.nilai-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nilai-table td:last-child {
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+.nilai-table tbody tr {
+    transition: var(--transition);
+}
+
+.nilai-table tbody tr:hover {
+    background-color: var(--primary-light);
+}
+
+.mapel-icon-small {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* Badge for Rata-Rata */
+.badge-grade {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.grade-a {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+/* 90-100 */
+.grade-b {
+    background: var(--info-light);
+    color: var(--info);
+}
+
+/* 80-89 */
+.grade-c {
+    background: var(--warning-light);
+    color: var(--warning);
+}
+
+/* 70-79 */
+.grade-d {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+/* < 70 */
+
+/* Note container */
+.note-box {
+    background: var(--bg-color);
+    border-left: 4px solid var(--primary-color);
+    padding: 10px 15px;
+    border-radius: 0 8px 8px 0;
+}
+
+/* ============================================================
+   RESPONSIVE HP (≤ 767px)
+   ============================================================ */
+@media (max-width: 767px) {
+    .page-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .nilai-container {
+        border-radius: 10px;
+    }
+
+    .table-responsive {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nilai-table {
+        min-width: 600px;
+    }
+
+    .nilai-table th,
+    .nilai-table td {
+        padding: 12px 14px;
+        font-size: 0.82rem;
+    }
+
+    .nilai-table td:first-child {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .mapel-icon-small {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .badge-grade {
+        padding: 4px 10px;
+        font-size: 0.78rem;
+    }
+}

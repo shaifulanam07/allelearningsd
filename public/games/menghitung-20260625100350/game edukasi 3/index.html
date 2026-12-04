@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooking Dash: English Riddles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Main Menu -->
+        <div id="start-screen" class="screen active">
+            <div class="logo-container">
+                <div class="logo-icon">👩‍🍳</div>
+                <h1 class="game-title">Cooking Dash<br><span>English Riddles</span></h1>
+            </div>
+            
+            <div class="menu-card">
+                <h2>Read the clues and match the recipe to serve!</h2>
+                <div class="menu-buttons">
+                    <button class="btn-3d btn-primary" onclick="startGame()">
+                        <span class="btn-title">PLAY NOW</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day Transition Screen -->
+        <div id="day-screen" class="screen">
+            <div class="menu-card">
+                <h1 class="game-title">Day <span id="day-title-num">1</span></h1>
+                <h2 id="day-description" style="color: #e76f51;">Easy Mode</h2>
+                <div class="menu-buttons" style="margin-top: 20px;">
+                    <button class="btn-3d btn-primary" onclick="startDay()">
+                        <span class="btn-title">START DAY</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- Header -->
+            <div class="header-premium">
+                <div class="lives-box">
+                    <span id="lives">❤️❤️❤️</span>
+                </div>
+                <div class="day-box">
+                    DAY <span id="current-day-display">1</span>
+                </div>
+                <div class="score-box-premium">
+                    <span class="star-icon">⭐</span>
+                    <span id="score" class="score-text">0</span>
+                </div>
+            </div>
+
+            <!-- Restaurant Area (Customers) -->
+            <div class="restaurant-area">
+                <div class="seats-container">
+                    <!-- Seat 1 -->
+                    <div class="seat" id="seat-0" onclick="serveCustomer(0)">
+                        <div class="speech-bubble hidden">
+                            <div class="food-silhouette"></div>
+                            <p></p>
+                        </div>
+                        <div class="patience-container hidden"><div class="patience-bar"></div></div>
+                        <div class="customer hidden"></div>
+                    </div>
+                    <!-- Seat 2 -->
+                    <div class="seat" id="seat-1" onclick="serveCustomer(1)">
+                        <div class="speech-bubble hidden">
+                            <div class="food-silhouette"></div>
+                            <p></p>
+                        </div>
+                        <div class="patience-container hidden"><div class="patience-bar"></div></div>
+                        <div class="customer hidden"></div>
+                    </div>
+                    <!-- Seat 3 -->
+                    <div class="seat" id="seat-2" onclick="serveCustomer(2)">
+                        <div class="speech-bubble hidden">
+                            <div class="food-silhouette"></div>
+                            <p></p>
+                        </div>
+                        <div class="patience-container hidden"><div class="patience-bar"></div></div>
+                        <div class="customer hidden"></div>
+                    </div>
+                    <!-- Seat 4 -->
+                    <div class="seat" id="seat-3" onclick="serveCustomer(3)">
+                        <div class="speech-bubble hidden">
+                            <div class="food-silhouette"></div>
+                            <p></p>
+                        </div>
+                        <div class="patience-container hidden"><div class="patience-bar"></div></div>
+                        <div class="customer hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kitchen Area (Bottom Split Layout) -->
+            <div class="kitchen-layout">
+                <!-- Left: Prep Area & Recipe Poster -->
+                <div class="prep-area">
+                    <!-- Live Recipe Poster -->
+                    <div class="recipe-poster" id="recipe-poster">
+                        <h3>📋 RECIPES</h3>
+                        <ul>
+                            <li>🍔 = 🍞 + 🥩</li>
+                            <li>🍔 = 🍞 + 🥩 + 🧀</li>
+                            <li>🧃 = 🍎 + 🥛</li>
+                            <li>🥤 = 🍓 + 🥛</li>
+                            <li>🍰 = 🍞 + 🍓 + 🥛</li>
+                        </ul>
+                    </div>
+
+                    <div class="cutting-board-container">
+                        <div class="cutting-board" id="cutting-board">
+                            <!-- Ingredients added here -->
+                        </div>
+                        <button class="btn-trash" onclick="clearBoard()">🗑️ TRASH</button>
+                    </div>
+                </div>
+
+                <!-- Right: Ingredients -->
+                <div class="ingredients-area">
+                    <div class="ingredients-grid" id="ingredients-grid">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="end-screen" class="screen">
+            <div class="menu-card">
+                <h1 class="game-over-title">GAME OVER</h1>
+                <div class="final-score-box">
+                    <p>Total Score:</p>
+                    <h2 id="final-score">0</h2>
+                </div>
+                <button class="btn-3d btn-primary" style="margin-top: 20px;" onclick="quitToMenu()">
+                    <span class="btn-title">MAIN MENU</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

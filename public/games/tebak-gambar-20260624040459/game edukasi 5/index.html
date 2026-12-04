@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebak Gambar Edukatif - Kelas 5 SD</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape circle-1"></div>
+        <div class="shape circle-2"></div>
+        <div class="shape square-1"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Audio -->
+        <audio id="bgm" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <h1 class="title">Tebak<br><span class="highlight">Gambar</span></h1>
+            <p class="subtitle">Game Edukasi Kelas 5 SD</p>
+            <div class="character-container">
+                <div class="mascot">🦉</div>
+            </div>
+            <button id="btn-start" class="btn primary-btn bounce">Mulai Bermain!</button>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="screen">
+            <header class="game-header">
+                <div class="level-indicator" id="level-indicator">Level 1: Mudah</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="score-board">Skor: <span id="score-display">0</span></div>
+                <button id="btn-audio" class="btn-audio" title="Matikan/Nyalakan Suara">🔊</button>
+            </header>
+
+            <div class="question-container">
+                <h2 id="question-text" class="question-text">Gambar apakah ini?</h2>
+                <div class="image-wrapper">
+                    <img id="question-image" src="" alt="Pertanyaan Gambar">
+                    <div id="feedback-overlay" class="feedback-overlay hidden">
+                        <span id="feedback-icon"></span>
+                    </div>
+                </div>
+                <div id="options-container" class="options-container">
+                    <!-- Buttons will be generated here -->
+                </div>
+            </div>
+
+            <!-- Modal for Fun Fact (Shown after correct/incorrect answer) -->
+            <div id="fact-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h3 id="modal-title">Hebat!</h3>
+                    <p id="fact-text">Fakta menarik akan muncul di sini.</p>
+                    <button id="btn-next" class="btn secondary-btn">Lanjut ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- End Screen -->
+        <section id="end-screen" class="screen">
+            <h1 class="title" id="end-title">Permainan Selesai!</h1>
+            <div class="final-score-container">
+                <div class="stars" id="end-stars">🌟🌟🌟</div>
+                <p>Skor Akhir Kamu</p>
+                <div class="final-score" id="final-score">100</div>
+            </div>
+            <p id="end-message" class="end-message">Kamu luar biasa!</p>
+            <div class="end-buttons">
+                <button id="btn-next-level" class="btn primary-btn hidden">Lanjut Level ➔</button>
+                <button id="btn-retry" class="btn secondary-btn hidden">Coba Lagi 🔄</button>
+                <button id="btn-restart" class="btn primary-btn hidden">Main dari Awal 🔄</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

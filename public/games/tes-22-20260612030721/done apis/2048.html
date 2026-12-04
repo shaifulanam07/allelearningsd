@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/2048.css" />
+    <title>DKAG | 2048</title>
+  </head>
+
+  <body>
+    <div class="back-btn">
+      <button id="back-btn" onclick="location.href='index.html'">
+        Kembali ke Menu
+      </button>
+    </div>
+    <div class="extra-container">
+      <img
+        src="images/2048.jpg"
+        alt="2048 Game"
+        class="center-image"
+        style="width: 200px; height: auto"
+      />
+    </div>
+    <div class="score-container">
+      <div>Score : <span id="current-score">0</span></div>
+      <div>High Score : <span id="high-score">0</span></div>
+    </div>
+
+    <div class="game-container">
+      <div class="grid">
+        <div class="cell" data-row="0" data-col="0"></div>
+        <div class="cell" data-row="0" data-col="1"></div>
+        <div class="cell" data-row="0" data-col="2"></div>
+        <div class="cell" data-row="0" data-col="3"></div>
+        <div class="cell" data-row="1" data-col="0"></div>
+        <div class="cell" data-row="1" data-col="1"></div>
+        <div class="cell" data-row="1" data-col="2"></div>
+        <div class="cell" data-row="1" data-col="3"></div>
+        <div class="cell" data-row="2" data-col="0"></div>
+        <div class="cell" data-row="2" data-col="1"></div>
+        <div class="cell" data-row="2" data-col="2"></div>
+        <div class="cell" data-row="2" data-col="3"></div>
+        <div class="cell" data-row="3" data-col="0"></div>
+        <div class="cell" data-row="3" data-col="1"></div>
+        <div class="cell" data-row="3" data-col="2"></div>
+        <div class="cell" data-row="3" data-col="3"></div>
+      </div>
+    </div>
+
+    <div id="game-over">
+      Game Over!
+      <button id="restart-btn">Restart Game</button>
+    </div>
+
+    <script src="js/2048.js"></script>
+  </body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#55b96f" />
+  <title>Pulau Petualangan Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="loadingScreen" class="screen active loading-screen">
+      <div class="loading-island" aria-hidden="true">
+        <span class="loading-tree"></span>
+        <span class="loading-water"></span>
+      </div>
+      <div class="glass panel loading-panel">
+        <p class="eyebrow">Game Edukasi Kelas 5 SD</p>
+        <h1>Pulau Petualangan Nusantara</h1>
+        <p>Menyiapkan pulau, quest, mini game, dan hadiah...</p>
+        <div class="loading-bar"><span id="loadingProgress"></span></div>
+      </div>
+    </section>
+
+    <section id="menuScreen" class="screen menu-screen">
+      <div class="menu-scene" aria-hidden="true">
+        <span class="cloud cloud-a"></span>
+        <span class="cloud cloud-b"></span>
+        <span class="bird bird-a"></span>
+        <span class="bird bird-b"></span>
+        <span class="menu-island"></span>
+      </div>
+      <div class="glass panel menu-panel">
+        <p class="eyebrow">Petualangan Belajar Modern</p>
+        <h1>Pulau Petualangan Nusantara</h1>
+        <p class="lead">Jelajahi pulau, bicara dengan NPC, kumpulkan hadiah, dan selesaikan tantangan Matematika, IPA, Bahasa Indonesia, dan IPS.</p>
+        <div class="menu-actions">
+          <button id="startButton" class="btn primary">🎮 Mulai Bermain</button>
+          <button id="characterButton" class="btn ghost">🧒 Pilih Karakter</button>
+          <button id="inventoryButton" class="btn ghost">🎒 Inventory</button>
+          <button id="achievementButton" class="btn ghost">🏆 Achievement</button>
+          <button id="mapButton" class="btn ghost">🗺️ Peta Pulau</button>
+        </div>
+        <div class="save-row">
+          <span>High Score</span>
+          <strong id="menuHighScore">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="characterScreen" class="screen centered-screen">
+      <div class="glass panel wide-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Avatar</p>
+            <h2>Pilih Karakter</h2>
+          </div>
+          <button id="backToMenuFromChar" class="icon-btn" aria-label="Kembali">X</button>
+        </div>
+        <div class="character-grid" id="characterGrid">
+          <button class="character-card selected" data-character="raka">
+            <span class="character-preview avatar-raka">
+              <span class="player-head">
+                <span class="player-hair"></span>
+                <span class="player-eyes"><span class="eye left"></span><span class="eye right"></span></span>
+                <span class="player-blush"></span>
+                <span class="player-mouth"></span>
+                <span class="player-cap"></span>
+              </span>
+              <span class="player-body"><span class="player-shirt"></span></span>
+              <i>🧢</i>
+            </span>
+            <strong>Raka</strong>
+            <small>Petualang cepat untuk eksplorasi dan misi hitung.</small>
+          </button>
+          <button class="character-card" data-character="sari">
+            <span class="character-preview avatar-sari">
+              <span class="player-head">
+                <span class="player-hair"></span>
+                <span class="player-eyes"><span class="eye left"></span><span class="eye right"></span></span>
+                <span class="player-blush"></span>
+                <span class="player-mouth"></span>
+                <span class="player-cap"></span>
+              </span>
+              <span class="player-body"><span class="player-shirt"></span></span>
+              <i>📚</i>
+            </span>
+            <strong>Sari</strong>
+            <small>Ahli bahasa, cerita, dan teka-teki kata.</small>
+          </button>
+          <button class="character-card" data-character="bayu">
+            <span class="character-preview avatar-bayu">
+              <span class="player-head">
+                <span class="player-hair"></span>
+                <span class="player-eyes"><span class="eye left"></span><span class="eye right"></span></span>
+                <span class="player-blush"></span>
+                <span class="player-mouth"></span>
+                <span class="player-cap"></span>
+              </span>
+              <span class="player-body"><span class="player-shirt"></span></span>
+              <i>🔬</i>
+            </span>
+            <strong>Bayu</strong>
+            <small>Penasaran dengan IPA, tanaman, dan planet.</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="worldScreen" class="screen world-screen">
+      <header class="hud-top glass">
+        <div class="brand-mini">
+          <span class="mini-logo"></span>
+          <div>
+            <strong>Pulau Nusantara</strong>
+            <small id="activeAreaName">Desa Harmoni</small>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <span>Lv <strong id="playerLevel">1</strong></span>
+          <span>XP <strong id="playerXP">0/100</strong></span>
+          <span>Koin <strong id="coinCount">0</strong></span>
+          <span>Permata <strong id="gemCount">0</strong></span>
+        </div>
+        <button id="pauseButton" class="icon-btn" aria-label="Menu">II</button>
+      </header>
+
+      <main id="worldViewport" class="world-viewport">
+        <div id="worldMap" class="world-map">
+          <div class="terrain terrain-grass"></div>
+          <div class="terrain terrain-water"></div>
+          <div class="terrain terrain-sand"></div>
+          <div class="terrain terrain-path"></div>
+          <div class="terrain terrain-mountain"></div>
+          <div class="cloud world-cloud cloud-c"></div>
+          <div class="cloud world-cloud cloud-d"></div>
+          <div class="bird bird-c"></div>
+          <div id="objectLayer"></div>
+          <div id="particleLayer"></div>
+          <div id="playerAvatar" class="player avatar-raka" aria-label="Karakter pemain">
+            <span class="player-head">
+              <span class="player-hair"></span>
+              <span class="player-eyes"><span class="eye left"></span><span class="eye right"></span></span>
+              <span class="player-blush"></span>
+              <span class="player-mouth"></span>
+              <span class="player-cap"></span>
+            </span>
+            <span class="player-body"><span class="player-shirt"></span></span>
+            <span class="player-shadow"></span>
+            <span class="player-emote hidden"></span>
+          </div>
+          <div id="clickMarker" class="click-marker hidden"></div>
+        </div>
+
+        <aside class="quest-panel glass">
+          <small>Quest Aktif</small>
+          <strong id="activeQuestTitle">Temui NPC di pulau</strong>
+          <p id="activeQuestText">Dekati karakter dengan tanda misi untuk memulai petualangan belajar.</p>
+          <div class="heart-row" id="heartContainer"></div>
+        </aside>
+
+        <nav class="quick-nav glass">
+          <button id="worldInventoryButton" class="icon-btn nav-icon bag-icon" aria-label="Inventory"></button>
+          <button id="worldAchievementButton" class="icon-btn nav-icon star-icon" aria-label="Achievement"></button>
+          <button id="worldMapButton" class="icon-btn nav-icon map-icon" aria-label="Peta"></button>
+        </nav>
+
+        <div id="virtualJoystick" class="joystick-base" aria-label="Joystick virtual">
+          <div id="joystickKnob" class="joystick-knob"></div>
+        </div>
+        <button id="mobileRunButton" class="mobile-run-btn" aria-label="Tombol Lari">🏃</button>
+      </main>
+    </section>
+
+    <section id="inventoryScreen" class="screen centered-screen">
+      <div class="glass panel wide-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Koleksi</p>
+            <h2>Inventory</h2>
+          </div>
+          <button id="backToMenuFromInventory" class="icon-btn" aria-label="Kembali">X</button>
+        </div>
+        <div class="inventory-grid">
+          <article><span class="item-icon coin"></span><small>Koin</small><strong id="inventoryCoins">0</strong></article>
+          <article><span class="item-icon gem"></span><small>Permata</small><strong id="inventoryGems">0</strong></article>
+          <article><span class="item-icon book"></span><small>Buku Pengetahuan</small><strong id="inventoryBooks">0</strong></article>
+          <article><span class="item-icon badge"></span><small>Badge</small><strong id="inventoryBadges">0</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievementScreen" class="screen centered-screen">
+      <div class="glass panel wide-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Hadiah</p>
+            <h2>Achievement</h2>
+          </div>
+          <button id="backToMenuFromAchievement" class="icon-btn" aria-label="Kembali">X</button>
+        </div>
+        <div id="achievementList" class="achievement-grid"></div>
+      </div>
+    </section>
+
+    <section id="mapScreen" class="screen centered-screen">
+      <div class="glass panel wide-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Navigasi</p>
+            <h2>Peta Pulau</h2>
+          </div>
+          <button id="backToMenuFromMap" class="icon-btn" aria-label="Kembali">X</button>
+        </div>
+        <div id="areaList" class="area-grid"></div>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen result-screen">
+      <div class="glass panel result-panel">
+        <p class="eyebrow">Petualangan Berakhir</p>
+        <h2>Game Over</h2>
+        <p>Kamu kehabisan hati. Coba lagi dan gunakan petunjuk dengan lebih teliti.</p>
+        <div class="result-grid">
+          <span>Level <strong id="gameOverLevel">1</strong></span>
+          <span>XP <strong id="gameOverXP">0</strong></span>
+          <span>Quest <strong id="gameOverQuests">0</strong></span>
+        </div>
+        <button id="retryGameButton" class="btn primary">Main Lagi</button>
+        <button id="backToMenuFromGameOver" class="btn ghost">Menu Utama</button>
+      </div>
+    </section>
+
+    <section id="victoryScreen" class="screen result-screen">
+      <div class="confetti-field" aria-hidden="true"></div>
+      <div class="glass panel result-panel">
+        <p class="eyebrow">Pulau Terselamatkan</p>
+        <h2>Victory</h2>
+        <p>Semua wilayah selesai. Kamu mendapatkan gelar Petualang Cendekia Nusantara.</p>
+        <div class="result-grid">
+          <span>Level <strong id="victoryLevel">1</strong></span>
+          <span>XP <strong id="victoryXP">0</strong></span>
+          <span>Badge <strong id="victoryBadge">0</strong></span>
+        </div>
+        <button id="victoryReplayButton" class="btn primary">Main Lagi</button>
+        <button id="victoryMenuButton" class="btn ghost">Menu Utama</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="questOverlay" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="glass modal-card">
+      <p class="eyebrow" id="questAreaLabel">Quest</p>
+      <h2 id="questTitle">Quest Baru</h2>
+      <p id="questDescription">Dekati NPC untuk menerima misi.</p>
+      <div class="reward-row" id="questRewards"></div>
+      <div class="modal-actions">
+        <button id="acceptQuestButton" class="btn primary">Terima Misi</button>
+        <button id="declineQuestButton" class="btn ghost">Nanti Dulu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="miniGameOverlay" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="glass modal-card mini-card">
+      <p class="eyebrow" id="miniGameSubject">Mini Game</p>
+      <h2 id="miniGameTitle">Tantangan</h2>
+      <div id="miniGameContent" class="mini-content"></div>
+      <div id="miniGameActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toastLayer" class="toast-layer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

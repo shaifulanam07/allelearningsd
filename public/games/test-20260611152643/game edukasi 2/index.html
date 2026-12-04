@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pahlawan Lingkungan - Multi Screen</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ==========================================
+       SCREEN 1: MAIN MENU
+       ========================================== -->
+  <div id="menuScreen" class="screen active">
+    <div class="panel glass menu-panel">
+      <h2>Pahlawan Lingkungan</h2>
+      <p>Pilih petualanganmu hari ini!</p>
+      
+      <div class="avatar-selector">
+        <label>Pilih Karakter:</label>
+        <div class="avatar-options">
+          <button class="avatar-btn active" onclick="app.setAvatar('👦')">👦</button>
+          <button class="avatar-btn" onclick="app.setAvatar('👧')">👧</button>
+          <button class="avatar-btn" onclick="app.setAvatar('🤖')">🤖</button>
+        </div>
+      </div>
+
+      <div class="menu-options">
+        <button class="menu-btn santai-btn" onclick="app.startGame('santai')">
+          <span class="menu-icon">🟢</span>
+          <div class="menu-text">
+            <strong>Mode Santai</strong>
+            <small>Belajar memilah tanpa batas waktu. 3 Tong.</small>
+          </div>
+        </button>
+
+        <button class="menu-btn ekstrem-btn" onclick="app.startGame('ekstrem')">
+          <span class="menu-icon">🔥</span>
+          <div class="menu-text">
+            <strong>Mode Ekstrem</strong>
+            <small>Sabuk cepat, bom, cuaca, dan 4 tong!</small>
+          </div>
+        </button>
+
+        <button class="menu-btn boss-btn" onclick="app.startGame('boss')">
+          <span class="menu-icon">👾</span>
+          <div class="menu-text">
+            <strong>Lawan Bos</strong>
+            <small>Bidik dan lempar amunisi ke Monster Polusi yang bergerak!</small>
+          </div>
+        </button>
+      </div>
+
+      <div class="leaderboard-panel">
+        <h3>🏆 Top 3 Skor Juara</h3>
+        <ol id="leaderboardList">
+          <li>Belum ada rekor</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 2: MODE SANTAI (Taman)
+       ========================================== -->
+  <div id="santaiScreen" class="screen game-screen theme-park">
+    <div class="hud">
+      <div class="score-box">Skor: <span id="santaiScore">0</span></div>
+      <div class="level-indicator">MODE SANTAI</div>
+      <button class="btn secondary back-btn" onclick="app.showScreen('menuScreen')">Kembali</button>
+    </div>
+
+    <div class="header-info">
+      <h1>Taman Edukasi</h1>
+      <p>Tarik sampah yang muncul ke tong yang benar.</p>
+    </div>
+
+    <!-- 3 Bins -->
+    <div class="bins-container">
+      <div class="trash-bin organik" data-type="organik"><span class="bin-icon">🌿</span><span
+          class="bin-label">Organik</span></div>
+      <div class="trash-bin anorganik" data-type="anorganik"><span class="bin-icon">♻️</span><span
+          class="bin-label">Anorganik</span></div>
+      <div class="trash-bin b3" data-type="b3"><span class="bin-icon">⚠️</span><span class="bin-label">B3</span></div>
+    </div>
+
+    <!-- Picnic Area for items to spawn -->
+    <div class="picnic-area" id="santaiItemsArea">
+      <!-- Items spawn statically here -->
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 3: MODE EKSTREM (Pabrik)
+       ========================================== -->
+  <div id="ekstremScreen" class="screen game-screen theme-factory">
+    <div id="weatherOverlay" class="weather-layer"></div>
+
+    <div class="hud">
+      <div class="score-box">Skor: <span id="ekstremScore">0</span> <small id="ekstremCombo" class="combo-text"></small>
+      </div>
+      <div id="ekstremIndicator" class="level-indicator" style="color:var(--orange)">MODE EKSTREM</div>
+      <div class="hearts" id="ekstremHearts">❤️❤️❤️</div>
+      <button class="btn secondary back-btn" onclick="app.showScreen('menuScreen')">Keluar</button>
+    </div>
+
+    <div class="header-info">
+      <h1>Pabrik Daur Ulang</h1>
+      <p>Awas bom! Jangan biarkan sampah terlewat.</p>
+    </div>
+
+    <!-- 4 Bins -->
+    <div class="bins-container">
+      <div class="trash-bin organik" data-type="organik"><span class="bin-icon">🌿</span><span
+          class="bin-label">Organik</span></div>
+      <div class="trash-bin anorganik" data-type="anorganik"><span class="bin-icon">♻️</span><span
+          class="bin-label">Anorganik</span></div>
+      <div class="trash-bin kertas" data-type="kertas"><span class="bin-icon">📄</span><span
+          class="bin-label">Kertas</span></div>
+      <div class="trash-bin b3" data-type="b3"><span class="bin-icon">⚠️</span><span class="bin-label">B3</span></div>
+    </div>
+
+    <!-- Conveyor Area -->
+    <div class="conveyor-area">
+      <div class="conveyor-belt"></div>
+      <div id="ekstremItemsArea" class="items-layer"></div>
+      <div class="danger-zone"></div>
+    </div>
+
+    <div id="freezeOverlay" class="freeze-layer hidden-global"></div>
+  </div>
+
+  <!-- ==========================================
+       SCREEN 4: MODE BOS (Sarang Monster)
+       ========================================== -->
+  <div id="bossScreen" class="screen game-screen theme-boss">
+    <div class="hud">
+      <div class="score-box">Serangan: <span id="bossHits">0</span></div>
+      <div class="level-indicator" style="color:var(--danger)">LAWAN BOS</div>
+      <div class="hearts" id="bossHearts">❤️❤️❤️</div>
+      <button class="btn secondary back-btn" onclick="app.showScreen('menuScreen')">Mundur</button>
+    </div>
+
+    <div class="boss-arena">
+      <!-- Moving Boss -->
+      <div class="boss-monster moving-boss" id="theBoss">
+        <div class="boss-hp-bar-bg">
+          <div class="boss-hp-bar" id="bossHpBar"></div>
+        </div>
+        <div class="boss-sprite">👹</div>
+        <div class="boss-name">MONSTER POLUSI</div>
+      </div>
+      <div id="bossAttacksArea" class="items-layer"></div>
+    </div>
+
+    <!-- Player Ammo Station -->
+    <div class="ammo-station">
+      <div class="ammo-belt"></div>
+      <div id="bossItemsArea" class="items-layer"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       GLOBAL OVERLAYS (Game Over / Victory)
+       ========================================== -->
+  <div id="resultOverlay" class="overlay hidden-global">
+    <div class="panel glass">
+      <h2 id="resultTitle">Game Over</h2>
+      <div id="resultStars" class="stars-container"></div>
+      <p id="resultMessage">Waktu habis!</p>
+      <div class="final-score">Skor Kamu: <strong id="resultScore">1500</strong></div>
+      <p id="resultTrivia" class="trivia-text"></p>
+      <div class="button-group">
+        <button id="restartBtn" class="btn primary">Ulangi</button>
+        <button
+          onclick="app.showScreen('menuScreen'); document.getElementById('resultOverlay').classList.add('hidden-global');"
+          class="btn secondary">Menu Utama</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       QUIZ OVERLAY
+       ========================================== -->
+  <div id="quizOverlay" class="overlay hidden-global">
+    <div class="panel glass">
+      <h2 style="color:var(--orange)">❓ Kuis Kejutan!</h2>
+      <p id="quizQuestion" style="font-size: 1.2rem; font-weight: 700; margin: 20px 0;">Plastik bisa hancur dalam 1 tahun?</p>
+      <div class="button-group">
+        <button onclick="app.answerQuiz(true)" class="btn primary">BENAR</button>
+        <button onclick="app.answerQuiz(false)" class="btn secondary">SALAH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Texts & Toasts Container -->
+  <div id="toastLayer"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
